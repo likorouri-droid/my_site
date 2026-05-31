@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Любимая книга - Личный сайт</title>
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="footer.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@600;700&family=Roboto:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* Стили для страницы книги */
+        .book-page {
+            background-color: #faf8f5;
+            padding: 40px 20px;
+        }
+        
+        .book-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .book-header h2 {
+            font-family: "Poppins", sans-serif;
+            font-size: 42px;
+            color: #2c3e50;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            word-spacing: 8px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .book-header .subtitle {
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            color: #7f8c8d;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+        
+        .book-description {
+            max-width: 900px;
+            margin: 0 auto 50px;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .book-description h3 {
+            font-family: "Montserrat", sans-serif;
+            font-size: 26px;
+            color: #34495e;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-indent: 0;
+        }
+        
+        .book-description p {
+            font-family: "Roboto", sans-serif;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+            text-indent: 30px;
+            margin-bottom: 15px;
+        }
+        
+        /* Контейнер для карточек */
+        .quotes-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+        
+        /* Карточка с переворотом */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 400px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        
+        /* Лицевая сторона */
+        .flip-card-front {
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .flip-card-front img {
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .flip-card-front .page-number {
+            font-family: "Montserrat", sans-serif;
+            font-size: 14px;
+            color: #95a5a6;
+            margin-top: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        /* Обратная сторона */
+        .flip-card-back {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+        
+        .flip-card-back .quote-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .flip-card-back .quote-text {
+            font-family: "Playfair Display", serif;
+            font-size: 20px;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            word-spacing: 3px;
+        }
+        
+        .flip-card-back .quote-author {
+            font-family: "Montserrat", sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            opacity: 0.9;
+        }
+        
+        /* Разные цвета для карточек */
+        .flip-card:nth-child(2n) .flip-card-back {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .flip-card:nth-child(3n) .flip-card-back {
+            background: linear-gradient(135deg, #4facfe 0%, #c38cda 100%);
+        }
+        
+        .flip-card:nth-child(4n) .flip-card-back {
+            background: linear-gradient(135deg, #f47878 0%, #8b96ee 100%);
+        }
+        
+        .flip-card:nth-child(5n) .flip-card-back {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .flip-card:nth-child(6n) .flip-card-back {
+            background: linear-gradient(135deg, #b0eb85 0%, #f5b2c7 100%);
+        }
+        
+        
+        /* Инструкция */
+        .instruction {
+            text-align: center;
+            margin: 40px 0;
+            font-family: "Montserrat", sans-serif;
+            font-size: 16px;
+            color: #7f8c8d;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .instruction span {
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .book-header h2 {
+                font-size: 28px;
+                letter-spacing: 2px;
+                word-spacing: 4px;
+            }
+            
+            .quotes-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .flip-card {
+                height: 350px;
+            }
+            
+            .flip-card-back .quote-text {
+                font-size: 16px;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <h1 class="logo_title">ALISA</h1>
+        </div>
+        <nav class="menu">
+            <ul>
+                <li class="menu_item"><a href="index.html" class="menu_link">Главная</a></li>
+                <li class="menu_item"><a href="book.html" class="menu_link">Любимая книга</a></li>
+                <li class="menu_item"><a href="form.html" class="menu_link">Обратная связь</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="book-page">
+        <div class="book-header">
+            <h2>Моя любимая книга</h2>
+            <p class="subtitle">"Писатели свободы" — Эрин Груэлл</p>
+        </div>
+        
+        <div class="book-description">
+            <h3>О книге</h3>
+            <p>
+                «Писатели свободы» — книга американской учительницы Эрин Груэлл, основанная на реальных событиях.
+            </p>
+            <p>
+                В 1994 году молодая учительница получает класс трудных подростков из неблагополучных семей. 
+                Увидев расистскую карикатуру и осознав, что ученики ничего не знают о холокосте, она меняет 
+                учебный план — включает «Дневник Анны Франк» и предлагает ребятам вести личные дневники. 
+                Ученики начинают делиться переживаниями о насилии, бедности и потерях, объединившись в «Писателей свободы». 
+                Их записи позже публикуются тиражом более миллиона копий, а в 2007 году по книге снимают фильм. 
+                История показывает, как неравнодушие учителя помогло изменить жизни десятков подростков.
+            </p>
+        </div>
+        
+        <div class="instruction">
+            <span>✦ Наведите на карточку, чтобы увидеть цитату ✦</span>
+        </div>
+        
+        <div class="quotes-container">
+            <!-- Карточка 1 -->
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://avatars.mds.yandex.net/i?id=f84cc0663d3d7cfc6ca35b341bcde9c5_l-9181140-images-thumbs&n=13" alt="Дети">
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="quote-text">
+                            «Не надо быть семи пядей во лбу, чтобы догадаться: если твердить детям, 
+                            что они тупы, — прямо или иносказательно, — рано или поздно они в это поверят»
+                        </p>
+                        <span class="quote-author">— Эрин Груэлл</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Карточка 2 -->
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://avatars.mds.yandex.net/i?id=1cb495a0cbcbd9a8c243a769df98d370_l-8486579-images-thumbs&n=13" alt="Жизнь">
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="quote-text">
+                            «Кто спасёт одну жизнь, спасёт целый мир»
+                        </p>
+                        <span class="quote-author">— Эрин Груэлл</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Карточка 3 -->
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://avatars.mds.yandex.net/i?id=aa016c939701017cd56ead950a16eb2f_l-5859283-images-thumbs&n=13" alt="Задача">
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="quote-text">
+                            «Трудная это задача — растить себя»
+                        </p>
+                        <span class="quote-author">— Эрин Груэлл</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Карточка 4 -->
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://avatars.mds.yandex.net/i?id=1961581ead59badb4759a703cf15cbf8_l-9050054-images-thumbs&n=13" alt="Выслушать">
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="quote-text">
+                            «Зачастую тот, кто не желает слушать нас, больше всех нуждается в этом»
+                        </p>
+                        <span class="quote-author">— Эрин Груэлл</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Карточка 5 -->
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://avatars.mds.yandex.net/i?id=42a430246acfd577b471d7bb4460827c_l-10470894-images-thumbs&n=13" alt="Семья">
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="quote-text">
+                            «Настоящая семья — это окружение, которое мы выбираем. Те, кто 
+                            знает и принимает нас такими, какие мы есть»
+                        </p>
+                        <span class="quote-author">— Эрин Груэлл</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Карточка 6 -->
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://avatars.mds.yandex.net/i?id=d8d47d1c7f9326329c81adde1309ec69_l-17470002-images-thumbs&n=13" alt="История">
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="quote-text">
+                            «Молчание помогает истории повторяться»
+                        </p>
+                        <span class="quote-author">— Эрин Груэлл</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Личный сайт</p>
+    </footer>
+</body>
+</html>

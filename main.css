@@ -1,0 +1,153 @@
+.col {
+    float: left;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.row {
+    margin-left: -15px;
+    margin-right: -15px;
+}
+
+.container {
+    margin: 20px auto;
+    padding-left: 15px;
+    padding-right: 15px;
+    border-radius: 5px;
+    max-width: 1200px;
+}
+
+.container * {
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.95);
+}
+
+.row:after {
+    content: " ";
+    display: table;
+    clear: both;
+}
+
+.col-12 { width: 100%; }
+.col-11 { width: 91.66666667%; }
+.col-10 { width: 83.33333333%; }
+.col-9 { width: 75%; }
+.col-8 { width: 66.66666667%; }
+.col-7 { width: 58.33333333%; }
+.col-6 { width: 50%; }
+.col-5 { width: 41.66666667%; }
+.col-4 { width: 33.33333333%; }
+.col-3 { width: 25%; }
+.col-2 { width: 16.66666667%; }
+.col-1 { width: 8.33333333%; }
+
+.myImg {
+    float: none;
+    display: block;
+    margin: 20px auto;
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 40px;
+}
+
+/* Media queries */
+@media (min-width: 768px) {
+    .container { width: 750px; }
+    .col-sm-12 { width: 100%; }
+    .col-sm-6 { width: 50%; }
+}
+
+@media (min-width: 992px) {
+    .container { width: 970px; }
+    .col-md-12 { width: 100%; }
+    .col-md-6 { width: 50%; }
+}
+
+@media (min-width: 1200px) {
+    .container { width: 1170px; }
+    .col-lg-12 { width: 100%; }
+    .col-lg-6 { width: 50%; }
+}
+
+/* Информация о себе и хобби */
+.profile-info, .hobbies {
+    background-color: #f9f9f9;
+    padding: 20px;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    box-shadow: 0 2px 5px rgb(144, 77, 163);
+}
+
+.profile-info h3, .hobbies h3 {
+    font-family: "Poppins", sans-serif;
+    font-size: 28px;
+    color: #79278e;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.profile-info h4, .hobbies h4 {
+    font-family: "Montserrat", sans-serif;
+    font-size: 22px;
+    color: #79278e;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    text-align: center;
+    word-spacing: 3px;
+}
+
+.profile-info p {
+    text-align: justify;
+    text-indent: 30px;
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #79278e;
+    margin-bottom: 15px;
+}
+
+.profile-info ul, .hobbies ul {
+    text-align: left;
+    padding-left: 20px;
+    list-style-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><circle cx="5" cy="5" r="4" fill="%2379278e"/></svg>');
+}
+
+.profile-info ul li, .hobbies ul li {
+    margin-bottom: 8px;
+    font-family: "Roboto", sans-serif;
+    font-size: 15px;
+    color: #404040;
+}
+
+/* Таблица навыков */
+.skills-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-family: "Roboto", sans-serif;
+}
+
+.skills-table th, .skills-table td {
+    border: 2px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+.skills-table th {
+    background-color: #333;
+    color: #f7f1f5;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.skills-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.skills-table tr:hover {
+    background-color: #e8e8e8;
+}
